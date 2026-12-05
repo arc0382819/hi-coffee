@@ -96,6 +96,9 @@ svg { width: 1em; height: 1em; flex: none; }
     position: absolute; left: 0; right: 0; top: var(--header-h); margin: 0;
     flex-direction: column; gap: 0; padding: 8px var(--pad) 20px; background: var(--sun);
     border-bottom: 2px solid var(--ink); display: none;
+    /* телефон боком: меню выше экрана — пусть прокручивается само */
+    max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .nav.is-open { display: flex; }
   .nav a { font-family: var(--display); font-size: 26px; text-transform: uppercase; padding: 10px 0; border-bottom: 0; }
@@ -181,7 +184,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .cup__text.is-writing { animation: write .9s .15s steps(18, end) both; }
 @keyframes wobble { 0% { transform: rotate(0deg); } 30% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } 100% { transform: rotate(0deg); } }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.cups__controls { display: flex; align-items: center; gap: 16px; }
+.cups__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .cups__count { font-family: var(--display); color: var(--sun); font-size: 18px; min-width: 3.2em; }
 .cups__fine { font-size: 14px; color: #cfd1d6; text-align: center; }
 
@@ -289,6 +292,7 @@ svg { width: 1em; height: 1em; flex: none; }
 /* ---------- Контакты ---------- */
 .contacts { background: var(--white); padding: clamp(64px, 9vw, 120px) 0; }
 .contacts__in { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 64px); align-items: stretch; }
+.contacts__in > * { min-width: 0; }
 .contacts__addr { font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; margin: 22px 0 20px; text-transform: uppercase; }
 .contacts__addr b { font-weight: 400; background: var(--sun); padding: 0 .25em; }
 .hours { border-collapse: collapse; margin-bottom: 18px; font-size: 18px; }
@@ -302,7 +306,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .contacts__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .map { min-height: 420px; border-radius: var(--radius); overflow: hidden; border: 2px solid var(--ink); background: var(--mist); }
 .map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
-@media (max-width: 899px) { .contacts__in { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .contacts__in { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Подвал ---------- */
 .footer { background: var(--sun); padding: clamp(64px, 9vw, 110px) 0 40px; }
@@ -338,6 +342,17 @@ svg { width: 1em; height: 1em; flex: none; }
   }
   .js-reveal .reveal { opacity: 0; transform: translateY(36px) rotate(var(--rot, 0deg)); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.2,1); }
   .js-reveal .reveal.is-in { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+}
+
+/* ---------- Очень узкие телефоны (iPhone SE 1, маленькие Android) ---------- */
+/* Длинные слова крупным шрифтом («СТАКАНЧИКЕ», «Гостилицкая ул., 4») не влезали в 288 px. */
+@media (max-width: 359px) {
+  .h2 { font-size: 25px; }
+  .contacts__addr { font-size: 20px; }
+  .facts b { font-size: 18px; }
+  .footer__big { font-size: 27px; }
+  .menu__toggle { padding-inline: 16px; font-size: 15px; }
+  .cups__photos { gap: 14px; padding-inline: 4px; }
 }
 
 /* Карточки меню, которые только что показались (развернули меню или сменили фильтр) */
